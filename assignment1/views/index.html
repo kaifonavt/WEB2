@@ -1,10 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SplitBill — Home</title>
+    <link rel="stylesheet" href="/public/style.css" />
 </head>
 <body>
+
+<header class="site-header">
+    <nav class="nav">
+        <a href="/" class="nav-link active">Home</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/contact" class="nav-link">Contact</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <h1>SplitBill</h1>
+        <p>
+            A shared expense tracker for friend groups, trips, and roommates. Log group bills in one place and automatically calculate who owes whom with the minimum number of transfers.
+        </p>
+    </section>
+
+    <section class="cards">
+        <article class="card">
+            <h2>Team</h2>
+            <p>
+                <strong>Mukhametzhanov Batyrkhan</strong> and <strong>Mikhayevich Artur</strong>.
+            </p>
+        </article>
+    </section>
+
+    <section class="section">
+        <h2>Planned Features</h2>
+        <ul class="list">
+            <li>Group creation for trips, shared housing, or events with participant management</li>
+            <li>Expense logging with flexible split rules and automatic debt simplification</li>
+            <li>Multi-currency conversion via an external exchange rate API</li>
+            <li>Receipt uploads and role-based access (<code>group_admin</code> and <code>member</code>)</li>
+        </ul>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>Built with Node.js (<code>http</code>, <code>fs</code>, <code>path</code>)</p>
+</footer>
 
 </body>
 </html>
