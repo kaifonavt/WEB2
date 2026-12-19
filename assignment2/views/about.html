@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SplitBill — About</title>
-    <link rel="stylesheet" href="/public/style.css" />
+    <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 <header class="site-header">
@@ -12,6 +12,8 @@
         <a href="/" class="nav-link">Home</a>
         <a href="/about" class="nav-link active">About</a>
         <a href="/contact" class="nav-link">Contact</a>
+        <a href="/search?q=trip" class="nav-link">Search</a>
+        <a href="/item/1" class="nav-link">Item 1</a>
     </nav>
 </header>
 
@@ -28,19 +30,19 @@
         <div class="cards">
             <article class="card">
                 <h3>Mukhametzhanov Batyrkhan</h3>
-                <p>Built the HTML pages (<code>index.html</code>, <code>about.html</code>, <code>contact.html</code>), shared <code>style.css</code> styling, and <code>README.md</code> documentation.</p>
+                <p>Built the HTML views, shared <code>style.css</code> styling, custom <code>logger.js</code> middleware, JSON message storage, and <code>README.md</code> documentation.</p>
             </article>
 
             <article class="card">
                 <h3>Mikhayevich Artur</h3>
-                <p>Set up the Node.js HTTP server, route handling, file serving with <code>fs</code>, and the <code>404.html</code> error page.</p>
+                <p>Configured the Express.js application (<code>app.js</code>), MVC routing (<code>routes/</code>), controllers (<code>controllers/</code>), server-side validation, and 404 handling.</p>
             </article>
         </div>
     </section>
 </main>
 
 <footer class="site-footer">
-    <p>Built with Node.js (<code>http</code>, <code>fs</code>, <code>path</code>)</p>
+    <p>Built with Node.js &amp; Express.js</p>
 </footer>
 </body>
 </html>

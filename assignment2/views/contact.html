@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SplitBill — Contact</title>
-    <link rel="stylesheet" href="/public/style.css" />
+    <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 <header class="site-header">
@@ -12,6 +12,8 @@
         <a href="/" class="nav-link">Home</a>
         <a href="/about" class="nav-link">About</a>
         <a href="/contact" class="nav-link active">Contact</a>
+        <a href="/search?q=trip" class="nav-link">Search</a>
+        <a href="/item/1" class="nav-link">Item 1</a>
     </nav>
 </header>
 
@@ -19,8 +21,24 @@
     <section class="section">
         <h1>Contact</h1>
         <p>
-            Feel free to reach out to the SplitBill team via email or check our GitHub profiles below.
+            Send us a message using the form below, or reach out to the SplitBill team via email and GitHub.
         </p>
+    </section>
+
+    <section class="section">
+        <h2>Send a Message</h2>
+        <form action="/contact" method="POST" class="contact-form">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required />
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+        </form>
     </section>
 
     <section class="cards">
@@ -50,7 +68,7 @@
 </main>
 
 <footer class="site-footer">
-    <p>Built with Node.js (<code>http</code>, <code>fs</code>, <code>path</code>)</p>
+    <p>Built with Node.js &amp; Express.js</p>
 </footer>
 </body>
 </html>
