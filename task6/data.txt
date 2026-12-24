@@ -1,0 +1,3 @@
+Hello from Practice Task 6!
+This sample file demonstrates asynchronous vs synchronous file reading in Node.js.
+Using fs.readFile keeps the event loop responsive while waiting for disk I/O.
