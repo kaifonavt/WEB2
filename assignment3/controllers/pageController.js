@@ -19,7 +19,7 @@ exports.getAbout = (req, res) => {
 exports.getSearch = (req, res) => {
     const { q } = req.query;
 
-    if (!q || !q.trim()) {
+    if (typeof q !== 'string' || !q.trim()) {
         return res.status(400).send('Bad Request: Query parameter "q" is required.');
     }
 

@@ -9,18 +9,24 @@ const parseId = (raw) => {
 const parseExpenseBody = (body) => {
     const { title, amount, paid_by, group_id } = body || {};
     const numericAmount =
-        amount === '' || amount === null || typeof amount === 'boolean' ? NaN : Number(amount);
+        typeof amount === 'number' || typeof amount === 'string'
+            ? (amount === '' ? NaN : Number(amount))
+            : NaN;
     const numericGroupId =
-        group_id === '' || group_id === null || typeof group_id === 'boolean' ? NaN : Number(group_id);
+        typeof group_id === 'number' || typeof group_id === 'string'
+            ? (group_id === '' ? NaN : Number(group_id))
+            : NaN;
 
     if (
         typeof title !== 'string' ||
         !title.trim() ||
+        title.trim().length > 150 ||
         typeof paid_by !== 'string' ||
         !paid_by.trim() ||
+        paid_by.trim().length > 100 ||
         !Number.isFinite(numericAmount) ||
-        numericAmount <= 0 ||
-        numericAmount >= 100000000 ||
+        numericAmount < 0.01 ||
+        numericAmount > 99999999.99 ||
         !Number.isInteger(numericGroupId) ||
         numericGroupId <= 0 ||
         numericGroupId > 2147483647

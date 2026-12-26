@@ -8,9 +8,16 @@ exports.getContact = (req, res) => {
 };
 
 exports.submitContactForm = (req, res) => {
-    const { name, email, message } = req.body;
+    const { name, email, message } = req.body || {};
 
-    if (!name || !name.trim() || !email || !email.trim() || !message || !message.trim()) {
+    if (
+        typeof name !== 'string' ||
+        !name.trim() ||
+        typeof email !== 'string' ||
+        !email.trim() ||
+        typeof message !== 'string' ||
+        !message.trim()
+    ) {
         return res.status(400).send('All fields (name, email, message) are required.');
     }
 
@@ -34,13 +41,20 @@ exports.submitContactForm = (req, res) => {
 
         messages.push(newMessage);
 
-        fs.writeFile(messagesPath, JSON.stringify(messages, null, 2), (writeErr) => {
-            if (writeErr) {
-                console.error('Error saving message:', writeErr);
+        fs.mkdir(path.dirname(messagesPath), { recursive: true }, (mkdirErr) => {
+            if (mkdirErr) {
+                console.error('Error saving message:', mkdirErr);
                 return res.status(500).send('Failed to save message.');
             }
 
-            res.status(201).send('Thank you! Your message has been saved.');
+            fs.writeFile(messagesPath, JSON.stringify(messages, null, 2), (writeErr) => {
+                if (writeErr) {
+                    console.error('Error saving message:', writeErr);
+                    return res.status(500).send('Failed to save message.');
+                }
+
+                res.status(201).send('Thank you! Your message has been saved.');
+            });
         });
     });
 };

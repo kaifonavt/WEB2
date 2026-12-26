@@ -24,6 +24,10 @@ app.use((err, req, res, next) => {
     if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
         return res.status(400).json({ error: 'Invalid JSON body' });
     }
+    if (req.path === '/api' || req.path.startsWith('/api/')) {
+        const status = err.status || err.statusCode || 500;
+        return res.status(status).json({ error: status < 500 ? err.message : 'Internal server error' });
+    }
     next(err);
 });
 
